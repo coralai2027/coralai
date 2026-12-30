@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CORAL AI | Ocean Guardians</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#061e35;color:#e8faff}
+header{background:#082b45;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:bold;color:#55e6d0}.logo span{color:white}
+.score{background:#104b61;padding:10px 18px;border-radius:12px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;padding:16px;background:#0b354f}
+nav button{border:0;padding:11px 18px;border-radius:8px;background:#14516b;color:white;cursor:pointer;font-weight:bold}
+nav button:hover,nav button.active{background:#20cbb2;color:#062b36}
+main{max-width:1100px;margin:auto;padding:30px 20px}.page{display:none}.page.active{display:block}
+.hero{background:linear-gradient(135deg,#075985,#0e7490,#0f766e);padding:55px 30px;border-radius:22px;text-align:center}
+.hero h1{font-size:42px;margin:15px 0}.hero p{font-size:17px;line-height:1.7;max-width:650px;margin:auto}
+.animals{font-size:48px;margin:25px}.btn{display:inline-block;padding:13px 22px;background:#2dd4bf;color:#062b36;border:0;border-radius:9px;font-weight:bold;cursor:pointer;margin-top:20px}
+.btn:hover{background:#99f6e4}h2{margin-bottom:18px;color:#70eadb}h3{margin-bottom:10px}p{line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:25px 0}
+.card{background:#0d304a;border:1px solid #24516b;border-radius:15px;padding:22px;margin-bottom:15px}
+.stat{text-align:center}.stat .icon{font-size:30px}.stat h3{font-size:25px;margin:10px}.muted{color:#a9cbd8;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.mission{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.mission button{white-space:nowrap;padding:10px 13px;background:#20cbb2;color:#062b36;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+.mission button:disabled{background:#25645e;color:white;cursor:default}
+.quiz-option{display:block;width:100%;text-align:left;background:#10405a;color:white;border:1px solid #38718a;border-radius:9px;padding:14px;margin:10px 0;cursor:pointer}
+.quiz-option:hover:not(:disabled){background:#17617a}.quiz-option:disabled{cursor:default}
+#feedback{margin-top:15px;color:#70eadb;font-weight:bold}
+.badges{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.badge{background:#10405a;text-align:center;padding:25px;border-radius:12px;border:1px solid #24516b}
+.badge .icon{font-size:40px;margin-bottom:10px}
+.progress{background:#16445a;height:12px;border-radius:20px;margin-top:12px;overflow:hidden}
+.progress div{height:100%;background:#2dd4bf;width:0%;transition:.3s}
+footer{text-align:center;padding:30px 15px;background:#082b45;margin-top:40px;color:#a9cbd8}
+@media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.hero h1{font-size:30px}.mission{align-items:flex-start;flex-direction:column}.badges{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">🪸 CORAL <span>AI</span></div><div class="score">⭐ Points: <span id="topPoints">0</span></div></header>
+<nav>
+<button class="active" onclick="showPage('home',this)">🏠 Home</button>
+<button onclick="showPage('learn',this)">📚 Learn</button>
+<button onclick="showPage('missions',this)">🌱 Missions</button>
+<button onclick="showPage('quiz',this)">🧠 Quiz</button>
+<button onclick="showPage('rewards',this)">🏆 Rewards</button>
+</nav>
+<main>
+<section id="home" class="page active">
+<div class="hero"><h1>🌊 Save Our Oceans!</h1><p>Welcome to Coral AI – The Ocean Guardians. Learn about marine pollution, protect coral reefs and become a real-life ocean hero!</p><div class="animals">🐢 🪸 🐠 🐬 🐙</div><button class="btn" onclick="showPage('missions')">Start Your Mission →</button></div>
+<div class="stats">
+<div class="card stat"><div class="icon">⭐</div><h3 id="points">0</h3><p class="muted">Points</p></div>
+<div class="card stat"><div class="icon">🌱</div><h3 id="completed">0</h3><p class="muted">Missions</p></div>
+<div class="card stat"><div class="icon">🏅</div><h3 id="badgeCount">0</h3><p class="muted">Badges</p></div>
+<div class="card stat"><div class="icon">🧠</div><h3 id="correctCount">0</h3><p class="muted">Correct Answers</p></div>
+</div>
+<div class="card"><h2>🌊 Your Guardian Journey</h2><p id="level">Level 1 - Ocean Explorer</p><div class="progress"><div id="progressBar"></div></div><p class="muted" id="progressText">Earn 100 points to level up!</p></div>
+<h2>Explore Coral AI</h2><div class="grid">
+<div class="card"><h3>📖 Discover & Learn</h3><p class="muted">Understand ocean pollution and marine biodiversity.</p><button class="btn" onclick="showPage('learn')">Explore</button></div>
+<div class="card"><h3>🎯 Test Your Knowledge</h3><p class="muted">Take our fun ocean conservation quiz.</p><button class="btn" onclick="showPage('quiz')">Play Quiz</button></div>
+</div>
+</section>
+<section id="learn" class="page"><h2>📚 Discover Our Blue Planet</h2><p class="muted">Knowledge is the first step towards protecting our oceans!</p>
+<div class="card"><h3>🧴 1. The Plastic Problem</h3><p>Plastic waste enters oceans through rivers, beaches and other pathways. Marine animals can mistake plastic for food or become entangled in it. Tiny plastic particles are called microplastics.</p></div>
+<div class="card"><h3>🪸 2. Why Coral Reefs Matter</h3><p>Coral reefs provide homes for countless marine organisms. They support biodiversity, fisheries and coastal communities. Pollution threatens these valuable ecosystems.</p></div>
+<div class="card"><h3>🐢 3. Marine Biodiversity</h3><p>Biodiversity means the variety of life on Earth. Oceans are home to sea turtles, fish, dolphins, whales, corals and many other organisms.</p></div>
+<div class="card"><h3>♻️ 4. How Can We Help?</h3><p>Reduce single-use plastic, reuse bags and bottles, recycle correctly, spread awareness and participate in supervised environmental clean-up activities.</p></div>
+<button class="btn" onclick="showPage('quiz')">Test Your Knowledge →</button></section>
+<section id="missions" class="page"><h2>🌱 Ocean Hero Missions</h2><p class="muted">Complete real-life environmental actions and earn points! Only claim a mission after completing it.</p><div id="missionList"></div>
+<div class="card"><h3>💡 Remember!</h3><p class="muted">Real environmental action matters more than points. Ask a teacher or parent before participating in outdoor clean-up activities.</p></div></section>
+<section id="quiz" class="page"><h2>🧠 Ocean Knowledge Challenge</h2><p class="muted">Answer five questions and earn 10 points for each correct answer.</p>
+<div class="card"><p id="questionNumber">Question 1 of 5</p><h3 id="question" style="margin-top:20px"></h3><div id="options"></div><p id="feedback"></p><button class="btn" id="nextButton" onclick="nextQuestion()" style="display:none">Next Question →</button></div><button class="btn" onclick="restartQuiz()">Restart Quiz</button></section>
+<section id="rewards" class="page"><h2>🏆 Guardian Trophy Room</h2><div class="card stat"><div style="font-size:50px">🏆</div><h3 id="rewardPoints">0</h3><p class="muted">Total Ocean Guardian Points</p></div><h2>Your Badges</h2><div class="badges" id="badgeList"></div>
+<div class="card"><h3>🌟 How to Earn Badges</h3><p class="muted">Complete missions, earn points and answer quiz questions to unlock special achievements!</p></div></section>
+</main>
+<footer><h2>🪸 CORAL AI 🌊</h2><p>Educate • Engage • Empower</p><p>Small Actions, Big Ocean Impact!</p><p style="margin-top:15px;font-size:12px">A student STEM initiative for healthier oceans.</p></footer>
+<script>
+function showPage(page,button){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(page).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');if(page==='rewards')renderBadges();if(page==='missions')renderMissions();if(page==='quiz')renderQuestion();window.scrollTo({top:0,behavior:'smooth'});}
+let points=0,completedMissions=[],correctAnswers=0,quizAnswered=0,currentQuestion=0,answeredQuestions=[];
+const missions=[
+{icon:"🧴",title:"Say No to Single-Use Plastic",description:"Use a reusable water bottle or lunch container.",points:10},
+{icon:"♻️",title:"Sort Your Waste",description:"Learn which materials can be recycled.",points:10},
+{icon:"📣",title:"Spread Ocean Awareness",description:"Share an ocean protection fact with your class.",points:15},
+{icon:"🛍️",title:"Choose Reusable Bags",description:"Use a reusable shopping bag with your family.",points:10},
+{icon:"🎨",title:"Create an Ocean Poster",description:"Design a poster encouraging people to reduce plastic.",points:15},
+{icon:"🌿",title:"Start a Green Classroom",description:"Suggest a waste-sorting or reusable-material initiative.",points:20}
+];
+function renderMissions(){const list=document.getElementById("missionList");list.innerHTML="";missions.forEach((m,i)=>{const done=completedMissions.includes(i);list.innerHTML+=`<div class="card mission"><div><h3>${m.icon} ${m.title}</h3><p class="muted">${m.description}</p><p style="color:#70eadb;margin-top:8px">⭐ +${m.points} Points</p></div><button onclick="completeMission(${i})" ${done?"disabled":""}>${done?"✓ Completed":"Complete"}</button></div>`;});}
+function completeMission(i){if(completedMissions.includes(i))return;completedMissions.push(i);points+=missions[i].points;updateStats();renderMissions();}
+const questions=[
+{question:"What is a major danger of plastic waste to sea turtles?",options:["It helps them swim","They may mistake it for food","It makes seawater cleaner","It gives them shelter"],answer:1,explanation:"Sea turtles can mistake plastic for food, which can harm them."},
+{question:"What are coral reefs?",options:["Underwater deserts","Mountains on land","Marine ecosystems built by tiny animals called coral polyps","Floating plastic islands"],answer:2,explanation:"Coral reefs are built by coral animals and support marine life."},
+{question:"What does biodiversity mean?",options:["Variety of living organisms","Only large animals","Ocean temperature","Amount of rainfall"],answer:0,explanation:"Biodiversity means the variety of life on Earth."},
+{question:"Which action helps reduce plastic pollution?",options:["Throwing plastic into rivers","Using reusable bottles","Using more disposable bags","Leaving litter on beaches"],answer:1,explanation:"Reusable bottles reduce the need for disposable plastic."},
+{question:"What are microplastics?",options:["Very small plastic particles","Tiny fish","Baby corals","Small seashells"],answer:0,explanation:"Microplastics are tiny pieces of plastic found in the environment."}
+];
+function renderQuestion(){const q=questions[currentQuestion];document.getElementById("questionNumber").innerText="Question "+(currentQuestion+1)+" of 5";document.getElementById("question").innerText=q.question;document.getElementById("feedback").innerText="";document.getElementById("nextButton").style.display="none";const options=document.getElementById("options");options.innerHTML="";q.options.forEach((option,index)=>{const button=document.createElement("button");button.className="quiz-option";button.innerText=String.fromCharCode(65+index)+". "+option;button.onclick=()=>checkAnswer(index);options.appendChild(button);});}
+function checkAnswer(selected){if(answeredQuestions.includes(currentQuestion))return;answeredQuestions.push(currentQuestion);quizAnswered++;const q=questions[currentQuestion];document.querySelectorAll(".quiz-option").forEach(b=>b.disabled=true);if(selected===q.answer){correctAnswers++;points+=10;document.getElementById("feedback").innerText="🎉 Correct! "+q.explanation;}else{document.getElementById("feedback").innerText="💡 Not quite. "+q.explanation;}updateStats();document.getElementById("nextButton").style.display="inline-block";document.getElementById("nextButton").innerText=currentQuestion===4?"See Results →":"Next Question →";}
+function nextQuestion(){if(currentQuestion===4){document.getElementById("question").innerText="🎉 Quiz Completed!";document.getElementById("options").innerHTML=`<div class="card stat"><h2>${correctAnswers} / 5 Correct Answers</h2><p>Great job, Ocean Guardian!</p></div>`;document.getElementById("feedback").innerText="Keep learning and protecting our oceans!";document.getElementById("nextButton").innerText="Try Again";document.getElementById("nextButton").onclick=restartQuiz;return;}currentQuestion++;renderQuestion();}
+function restartQuiz(){currentQuestion=0;correctAnswers=0;quizAnswered=0;answeredQuestions=[];document.getElementById("nextButton").onclick=nextQuestion;updateStats();renderQuestion();}
+function getBadges(){return[completedMissions.length>=1,points>=50,points>=100,correctAnswers>=5];}
+function renderBadges(){const badges=[["🛡️","Plastic Protector"],["🪸","Reef Defender"],["🏆","Ocean Champion"],["🧠","Quiz Master"]];const unlocked=getBadges();const list=document.getElementById("badgeList");list.innerHTML="";badges.forEach((b,i)=>{list.innerHTML+=`<div class="badge"><div class="icon">${unlocked[i]?b[0]:"🔒"}</div><h3>${b[1]}</h3><p class="muted">${unlocked[i]?"Unlocked!":"Keep learning!"}</p></div>`;});}
+function updateStats(){document.getElementById("points").innerText=points;document.getElementById("topPoints").innerText=points;document.getElementById("completed").innerText=completedMissions.length;document.getElementById("badgeCount").innerText=getBadges().filter(Boolean).length;document.getElementById("correctCount").innerText=correctAnswers;document.getElementById("rewardPoints").innerText=points;let level=Math.floor(points/100)+1;document.getElementById("level").innerText="Level "+level+" - "+(level===1?"Ocean Explorer":level===2?"Ocean Protector":level===3?"Ocean Champion":"Ocean Legend");document.getElementById("progressBar").style.width=(points%100)+"%";document.getElementById("progressText").innerText=(100-points%100)+" points to next level!";renderBadges();}
+renderMissions();renderQuestion();renderBadges();updateStats();
+</script>
+</body>
+</html>
